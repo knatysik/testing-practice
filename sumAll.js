@@ -1,13 +1,13 @@
-function sum(a, b, ...rest) {
-  if (a === undefined) {
-    throw new Error('First argument is undefined');
-  }
-  if (b === undefined) {
-    throw new Error('Second argument is undefined');
-  }
-  if (rest.length > 0) {
-    throw new Error('Too many arguments');
-  }
-  return a + b;
+function sumAll(...params) {
+  let sum = 0;
+  params.forEach((item) => {
+    if (typeof item === 'number' && item === item) {
+      sum += item;
+    } else {
+      throw new Error('value provided is not a number');
+    }
+  });
+
+  return sum;
 }
-module.exports = sum;
+module.exports = sumAll;
